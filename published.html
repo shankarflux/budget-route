@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Published Journeys | TripConnect</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", system-ui, sans-serif;
+    }
+
+    body {
+      background: #f4f2ff;
+      color: #1f2937;
+    }
+
+    /* ========== NAV ========== */
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid #eee;
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-left {
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-center {
+      display: flex;
+      gap: 22px;
+    }
+
+    .nav-center a {
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #374151;
+    }
+
+    .nav-center a.active {
+      color: #5b6cff;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #5b6cff;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* ========== PAGE ========== */
+
+    .page {
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 24px;
+    }
+
+    .page-title {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: #6b7280;
+      margin-bottom: 40px;
+    }
+
+    /* ========== GRID ========== */
+
+    .journey-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .journey-card {
+      background: #fff;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .journey-card img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+    }
+
+    .journey-body {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .route {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .meta {
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-bottom: 12px;
+    }
+
+    .status {
+      display: inline-block;
+      font-size: 0.7rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0369a1;
+      margin-bottom: 14px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 9px;
+      border-radius: 999px;
+      border: none;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .view {
+      background: #eef2ff;
+      color: #3730a3;
+    }
+
+    .edit {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .close {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    /* ========== EMPTY STATE ========== */
+
+    .empty {
+      text-align: center;
+      margin-top: 120px;
+    }
+
+    .empty h2 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .empty p {
+      font-size: 0.95rem;
+      color: #6b7280;
+      margin-bottom: 22px;
+    }
+
+    .empty button {
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: none;
+      background: #10b981;
+      color: #fff;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .nav-center {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-left" onclick="location.href='index.html'">TripConnect</div>
+
+    <div class="nav-center">
+      <a href="index.html">Home</a>
+      <a href="create_journey.html">Create</a>
+      <a href="join_ride.html">Join</a>
+      <a href="published.html" class="active">Published</a>
+      <a href="joined.html">Joined</a>
+    </div>
+
+    <div class="nav-right">
+      <div class="avatar">U</div>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE -->
+<section class="page">
+  <h1 class="page-title">Your Published Journeys</h1>
+  <p class="subtitle">
+    Journeys you have created will appear here.
+  </p>
+
+  <!-- JOURNEY LIST -->
+  <div id="journeyGrid" class="journey-grid"></div>
+
+  <!-- EMPTY STATE -->
+  <div id="emptyState" class="empty" style="display:none;">
+    <h2>No created rides</h2>
+    <p>You haven’t published any journeys yet.</p>
+    <button onclick="location.href='create_journey.html'">
+      Create your first journey
+    </button>
+  </div>
+</section>
+
+<script>
+  /* ========= MOCK DATA =========
+     Later this comes from backend
+     Empty array => no created rides
+  */
+  const createdJourneys = []; 
+  // Try adding objects here to test cards
+
+  const grid = document.getElementById("journeyGrid");
+  const empty = document.getElementById("emptyState");
+
+  if (createdJourneys.length === 0) {
+    empty.style.display = "block";
+  } else {
+    createdJourneys.forEach(j => {
+      grid.innerHTML += `
+        <div class="journey-card">
+          <img src="${j.image}">
+          <div class="journey-body">
+            <div>
+              <div class="route">${j.route}</div>
+              <div class="meta">${j.meta}</div>
+              <div class="status">Active</div>
+            </div>
+            <div class="actions">
+              <button class="btn view">View</button>
+              <button class="btn edit">Edit</button>
+              <button class="btn close">Close</button>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+  }
+</script>
+
+</body>
+</html>

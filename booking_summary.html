@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Summary – Cost Sharing</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f4f6f8;
+            margin: 0;
+            color: #222;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        p.subtext {
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 6px;
+            padding: 25px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+
+        .row span {
+            color: #555;
+        }
+
+        .route {
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+
+        .badge.open {
+            background: #e2f0ff;
+        }
+
+        .badge.women {
+            background: #fde2e2;
+        }
+
+        .badge.same {
+            background: #e6f4ea;
+        }
+
+        .notice {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .checkbox {
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+
+        .checkbox label {
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button.confirm {
+            background: #007bff;
+            color: #fff;
+        }
+
+        button.confirm:disabled {
+            background: #9bbcf0;
+            cursor: not-allowed;
+        }
+
+        button.cancel {
+            background: #e9ecef;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Booking Summary</h1>
+    <p class="subtext">
+        Review all journey details carefully before sending your request.
+    </p>
+
+    <div class="card">
+        <div class="route">
+            Guntur → Vijayawada → Kakinada → Visakhapatnam
+        </div>
+
+        <span class="badge women">Women only</span>
+
+        <div class="row">
+            <span>Your pickup</span>
+            <strong>Vijayawada</strong>
+        </div>
+
+        <div class="row">
+            <span>Your drop</span>
+            <strong>Kakinada</strong>
+        </div>
+
+        <div class="row">
+            <span>Date</span>
+            <strong>20 Jan 2026</strong>
+        </div>
+
+        <div class="row">
+            <span>Start time</span>
+            <strong>07:00 AM</strong>
+        </div>
+
+        <div class="row">
+            <span>Estimated distance (segment)</span>
+            <strong>140 km</strong>
+        </div>
+
+        <div class="row">
+            <span>Estimated contribution</span>
+            <strong>₹300</strong>
+        </div>
+    </div>
+
+    <div class="notice">
+        <strong>Important:</strong><br>
+        This is a cost-sharing journey in a private vehicle.
+        The driver is not providing a taxi service.
+        Your contribution is only towards travel expenses.
+    </div>
+
+    <div class="checkbox">
+        <label>
+            <input type="checkbox" id="agree">
+            I understand this is cost sharing, not a commercial ride
+        </label>
+    </div>
+
+    <button class="confirm" id="confirmBtn" disabled>
+        Send Booking Request
+    </button>
+
+    <button class="cancel" onclick="history.back()">
+        Go Back
+    </button>
+</div>
+
+<script>
+    const agreeCheckbox = document.getElementById("agree");
+    const confirmBtn = document.getElementById("confirmBtn");
+
+    agreeCheckbox.addEventListener("change", () => {
+        confirmBtn.disabled = !agreeCheckbox.checked;
+    });
+</script>
+
+</body>
+</html>

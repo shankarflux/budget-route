@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Create Journey</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===============================
+   GLOBAL NAVIGATION BAR
+=============================== */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid #eee;
+}
+
+.nav-inner {
+  max-width: 1200px;
+  margin: auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* LEFT: BRAND */
+.nav-left {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1f2937;
+  cursor: pointer;
+}
+
+/* CENTER: LINKS */
+.nav-center {
+  display: flex;
+  gap: 22px;
+}
+
+.nav-center a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #374151;
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 4px;
+}
+
+/* Hover underline animation */
+.nav-center a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: #5b6cff;
+  transition: width 0.25s ease;
+}
+
+.nav-center a:hover {
+  color: #5b6cff;
+}
+
+.nav-center a:hover::after {
+  width: 100%;
+}
+
+/* RIGHT: USER */
+.nav-right {
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #5b6cff;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* ===============================
+   RESPONSIVE (MOBILE)
+=============================== */
+
+@media (max-width: 768px) {
+  .nav-center {
+    display: none; /* keep mobile clean for now */
+  }
+}
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", system-ui, sans-serif;
+    }
+
+    body {
+      background: #f4f2ff;
+      color: #1f2937;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 40px 24px;
+      background: linear-gradient(180deg, #ffffff 0%, #f4f2ff 100%);
+    }
+
+    .hero-card {
+      max-width: 1000px;
+      margin: auto;
+      background: #fff;
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.08);
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 28px;
+    }
+
+    /* LEFT IMAGE */
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      min-height: 420px;
+      border-radius: 22px;
+      object-fit: cover;
+    }
+
+    /* RIGHT FORM */
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: #6b7280;
+      margin-bottom: 22px;
+    }
+
+    .section {
+      margin-bottom: 26px;
+    }
+
+    .section-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #374151;
+    }
+
+    label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #6b7280;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 0.85rem;
+      border-radius: 12px;
+      border: 1.5px solid #c7c9ff;
+      margin-bottom: 14px;
+      background: #fff;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #5b6cff;
+      background: #f9f9ff;
+    }
+
+    .row {
+      display: flex;
+      gap: 14px;
+    }
+
+    .row > div {
+      flex: 1;
+    }
+
+    /* DRIVER PHOTO */
+    .upload {
+      border: 2px dashed #c7c9ff;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    .upload input {
+      margin-top: 10px;
+      border: none;
+    }
+
+    /* ROUTE */
+    .stops {
+      margin-top: 8px;
+    }
+
+    .stop {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .stop input {
+      flex: 1;
+    }
+
+    .add-stop {
+      background: #eef2ff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    /* DECLARATION */
+.declarations {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;     /* KEY FIX */
+  gap: 12px;
+  font-size: 0.85rem;
+  color: #374151;
+  cursor: pointer;
+}
+
+.check-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #95ede2;
+  cursor: pointer;
+}
+
+
+    /* ACTION */
+    .publish-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 999px;
+      border: none;
+      background: #10b981;
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+      }
+      .hero-img {
+        min-height: 240px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+    <nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-left" onclick="location.href='index.html'">TripConnect</div>
+
+    <div class="nav-center">
+      <a href="index.html">Home</a>
+      <a href="create_journey.html">Create</a>
+      <a href="join_ride.html">Join</a>
+      <a href="published.html">Published</a>
+      <a href="joined.html">Joined</a>
+    </div>
+
+    <div class="nav-right">
+      <div class="avatar">U</div>
+    </div>
+  </div>
+</nav>
+
+
+<section class="hero">
+  <div class="hero-card">
+
+    <!-- IMAGE -->
+    <img class="hero-img"
+         src="https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1400&q=80"
+         alt="Road trip">
+
+    <!-- FORM -->
+    <div>
+
+      <h1>Create a Journey</h1>
+      <p class="subtitle">Share your planned route and let others join</p>
+
+      <!-- DRIVER DETAILS -->
+      <div class="section">
+        <div class="section-title">Driver Details</div>
+
+        <label>Full Name</label>
+        <input type="text" placeholder="Your name">
+
+        <div class="row">
+          <div>
+            <label>Age</label>
+            <input type="number" min="18" placeholder="Age">
+          </div>
+          <div>
+            <label>Gender</label>
+            <select>
+              <option value="">Select</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="upload">
+          <strong>Upload your photo</strong><br>
+          <span>Visible to passengers for trust & safety</span>
+          <input type="file" accept="image/*">
+        </div>
+      </div>
+
+      <!-- JOURNEY DETAILS -->
+      <div class="section">
+        <div class="section-title">Journey Details</div>
+
+        <div class="row">
+          <div>
+            <label>Start City</label>
+            <input placeholder="e.g. Guntur">
+          </div>
+          <div>
+            <label>End City</label>
+            <input placeholder="e.g. Vizag">
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label>Date</label>
+            <input type="date">
+          </div>
+          <div>
+            <label>Start Time</label>
+            <input type="time">
+          </div>
+        </div>
+
+        <label>Available Seats</label>
+        <select>
+          <option>1</option>
+          <option>2</option>
+          <option>3</option>
+        </select>
+      </div>
+
+      <!-- ROUTE -->
+      <div class="section">
+        <div class="section-title">Route & Stops</div>
+
+        <div class="stops" id="stops">
+          <div class="stop">
+            <input placeholder="Stop city (optional)">
+            <input placeholder="Highway / landmark">
+          </div>
+        </div>
+
+        <button class="add-stop" onclick="addStop()">+ Add Stop</button>
+      </div>
+
+      <!-- DECLARATION -->
+    <div class="declarations">
+  <label class="check-row">
+    <input type="checkbox">
+    <span>Private vehicle (non-commercial)</span>
+  </label>
+
+  <label class="check-row">
+    <input type="checkbox">
+    <span>Insurance active</span>
+  </label>
+
+  <label class="check-row">
+    <input type="checkbox">
+    <span>Cost sharing only (no profit)</span>
+  </label>
+</div>
+
+
+      <button class="publish-btn">Publish Journey</button>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  function addStop() {
+    const div = document.createElement("div");
+    div.className = "stop";
+    div.innerHTML = `
+      <input placeholder="Stop city">
+      <input placeholder="Highway / landmark">
+    `;
+    document.getElementById("stops").appendChild(div);
+  }
+</script>
+
+</body>
+</html>

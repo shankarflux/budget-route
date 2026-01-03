@@ -1,0 +1,256 @@
+/* =========================
+   GLOBAL RESET & BASE
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background-color: #f4f6f8;
+    color: #222;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* =========================
+   LAYOUT
+========================= */
+
+.container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.row {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.row > div {
+    flex: 1;
+    min-width: 200px;
+}
+
+/* =========================
+   HEADINGS & TEXT
+========================= */
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+p.subtext {
+    color: #555;
+    margin-bottom: 25px;
+}
+
+.footer-note,
+.note {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+/* =========================
+   CARDS & SECTIONS
+========================= */
+
+.card,
+.section,
+.search-box,
+.ride-card {
+    background: #fff;
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+/* =========================
+   FORMS
+========================= */
+
+label {
+    display: block;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+input[readonly] {
+    background-color: #f1f3f5;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+button.primary {
+    background-color: #007bff;
+    color: #fff;
+}
+
+button.secondary {
+    background-color: #28a745;
+    color: #fff;
+}
+
+button.neutral {
+    background-color: #e9ecef;
+}
+
+button:disabled {
+    background-color: #9bbcf0;
+    cursor: not-allowed;
+}
+
+/* =========================
+   BADGES
+========================= */
+
+.badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    margin-bottom: 10px;
+}
+
+.badge.open {
+    background-color: #e2f0ff;
+}
+
+.badge.women {
+    background-color: #fde2e2;
+}
+
+.badge.same {
+    background-color: #e6f4ea;
+}
+
+/* =========================
+   ROUTE DISPLAY
+========================= */
+
+.route {
+    font-size: 0.95rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* =========================
+   CHECKBOXES & RADIOS
+========================= */
+
+.checkbox-group label,
+.checkbox label {
+    display: flex;
+    gap: 10px;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+/* =========================
+   WARNINGS & NOTICES
+========================= */
+
+.notice {
+    background-color: #fff3cd;
+    border-left: 5px solid #ffc107;
+    padding: 15px;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+/* =========================
+   STOPS (CREATE JOURNEY)
+========================= */
+
+.stops {
+    margin-top: 10px;
+}
+
+.stop-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.stop-item select {
+    flex: 1;
+}
+
+/* =========================
+   ACTION AREAS
+========================= */
+
+.actions {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.actions .card {
+    flex: 1;
+    min-width: 260px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    margin-top: 50px;
+    font-size: 0.85rem;
+    color: #666;
+    border-top: 1px solid #ddd;
+    padding-top: 20px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    .container {
+        padding: 15px;
+    }
+}

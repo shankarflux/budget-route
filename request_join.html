@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request to Join</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===============================
+   GLOBAL NAVIGATION BAR
+=============================== */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid #eee;
+}
+
+.nav-inner {
+  max-width: 1200px;
+  margin: auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* LEFT: BRAND */
+.nav-left {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1f2937;
+  cursor: pointer;
+}
+
+/* CENTER: LINKS */
+.nav-center {
+  display: flex;
+  gap: 22px;
+}
+
+.nav-center a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #374151;
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 4px;
+}
+
+/* Hover underline animation */
+.nav-center a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: #5b6cff;
+  transition: width 0.25s ease;
+}
+
+.nav-center a:hover {
+  color: #5b6cff;
+}
+
+.nav-center a:hover::after {
+  width: 100%;
+}
+
+/* RIGHT: USER */
+.nav-right {
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #5b6cff;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* ===============================
+   RESPONSIVE (MOBILE)
+=============================== */
+
+@media (max-width: 768px) {
+  .nav-center {
+    display: none; /* keep mobile clean for now */
+  }
+}
+
+    * {
+      box-sizing: border-box;
+      font-family: "Inter", system-ui, sans-serif;
+    }
+
+    body {
+      background: #f4f2ff;
+      padding: 40px 16px;
+      color: #1f2937;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: auto;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: #6b7280;
+      margin-bottom: 24px;
+    }
+
+    label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #6b7280;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      border-radius: 12px;
+      border: 1.5px solid #c7c9ff;
+      margin-bottom: 16px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #5b6cff;
+      background: #f9f9ff;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 60px;
+    }
+
+    .row {
+      display: flex;
+      gap: 12px;
+    }
+
+    .row > div {
+      flex: 1;
+    }
+
+    .upload {
+      border: 2px dashed #c7c9ff;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-bottom: 20px;
+    }
+
+    .upload input {
+      border: none;
+      margin-top: 10px;
+    }
+
+    .notice {
+      background: #fff7e6;
+      border-left: 4px solid #fbbf24;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      color: #92400e;
+      margin-bottom: 20px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 999px;
+      border: none;
+      background: #10b981;
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .back {
+      background: #eaeaea;
+      color: #111827;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+    <nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-left" onclick="location.href='index.html'">TripConnect</div>
+
+    <div class="nav-center">
+      <a href="index.html">Home</a>
+      <a href="create_journey.html">Create</a>
+      <a href="join_ride.html">Join</a>
+      <a href="published.html">Published</a>
+      <a href="joined.html">Joined</a>
+    </div>
+
+    <div class="nav-right">
+      <div class="avatar">U</div>
+    </div>
+  </div>
+</nav>
+
+
+<div class="container">
+  <div class="card">
+    <h1>Request to Join Journey</h1>
+    <p class="subtitle">Fill your details for driver review & safety</p>
+
+    <form>
+
+      <!-- BASIC INFO -->
+      <label>Full Name</label>
+      <input type="text" placeholder="Your name" required>
+
+      <div class="row">
+        <div>
+          <label>Age</label>
+          <input type="number" placeholder="Age" min="18" required>
+        </div>
+        <div>
+          <label>Gender</label>
+          <select required>
+            <option value="">Select</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- ROUTE INFO -->
+      <label>Pickup Point</label>
+      <input type="text" placeholder="e.g. Vijayawada Bus Stand" required>
+
+      <label>Drop Point</label>
+      <input type="text" placeholder="e.g. Vizag Railway Station" required>
+
+      <!-- LUGGAGE -->
+      <label>Luggage Details</label>
+      <textarea placeholder="e.g. One backpack, one small trolley"></textarea>
+
+      <label>Approximate Luggage Weight (kg)</label>
+      <input type="number" placeholder="Approx weight">
+
+      <!-- IMAGE UPLOAD -->
+      <div class="upload">
+        <strong>Upload your photo</strong><br>
+        <span>For identification & safety (clear face image)</span>
+        <input type="file" accept="image/*">
+      </div>
+
+      <!-- SAFETY NOTICE -->
+      <div class="notice">
+        Your details will be shared only with the driver for verification.
+        This platform supports cost-sharing journeys, not commercial rides.
+      </div>
+
+      <!-- ACTIONS -->
+      <button type="submit">Send Request</button>
+      <button type="button" class="back" onclick="history.back()">Go Back</button>
+
+    </form>
+  </div>
+</div>
+
+</body>
+</html>
